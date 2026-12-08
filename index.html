@@ -3,626 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chinmoy Ray Shaishab - Mechanical Engineer</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Navigation Bar */
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 50px;
-            padding: 15px 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 20px;
-            z-index: 100;
-        }
-
-        .nav-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            padding: 10px 20px;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 60px 40px;
-            margin-bottom: 30px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
-            animation: shimmer 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes shimmer {
-            0% { opacity: 0.8; }
-            100% { opacity: 1; }
-        }
-
-        .profile-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 30px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .profile-img i {
-            font-size: 80px;
-            color: white;
-        }
-
-        h1 {
-            font-size: 3.5em;
-            margin-bottom: 15px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .subtitle {
-            font-size: 1.4em;
-            color: #666;
-            font-weight: 300;
-            margin-bottom: 30px;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #555;
-            font-size: 1.1em;
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-
-        .contact-item:hover {
-            color: #667eea;
-            transform: translateY(-2px);
-        }
-
-        .contact-item i {
-            font-size: 1.2em;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 50px;
-            margin-bottom: 40px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .hero-section h2 {
-            font-size: 2.5em;
-            margin-bottom: 25px;
-            color: #333;
-        }
-
-        .hero-description {
-            font-size: 1.2em;
-            color: #666;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto 40px;
-        }
-
-        /* Quick Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .stat-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .stat-number {
-            font-size: 2.5em;
-            font-weight: bold;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .stat-label {
-            color: #666;
-            font-weight: 500;
-        }
-
-        /* Feature Cards */
-        .feature-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
-        }
-
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .feature-icon i {
-            font-size: 35px;
-            color: white;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5em;
-            margin-bottom: 15px;
-            color: #333;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .feature-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .feature-link:hover {
-            color: #764ba2;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 20px;
-            padding: 50px;
-            text-align: center;
-            color: white;
-            margin-bottom: 40px;
-        }
-
-        .cta-section h2 {
-            font-size: 2.2em;
-            margin-bottom: 20px;
-        }
-
-        .cta-section p {
-            font-size: 1.1em;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
-
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .cta-button {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cta-button:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            
-            .navbar {
-                padding: 15px 20px;
-                margin-bottom: 20px;
-            }
-            
-            .nav-links {
-                gap: 15px;
-            }
-            
-            .nav-link {
-                padding: 8px 15px;
-                font-size: 0.9em;
-            }
-            
-            header {
-                padding: 40px 30px;
-            }
-            
-            h1 {
-                font-size: 2.5em;
-            }
-            
-            .subtitle {
-                font-size: 1.2em;
-            }
-            
-            .contact-info {
-                gap: 20px;
-            }
-            
-            .contact-item {
-                font-size: 1em;
-            }
-            
-            .hero-section {
-                padding: 30px 25px;
-            }
-            
-            .hero-section h2 {
-                font-size: 2em;
-            }
-            
-            .hero-description {
-                font-size: 1.1em;
-            }
-            
-            .feature-cards {
-                grid-template-columns: 1fr;
-            }
-            
-            .feature-card {
-                padding: 30px 25px;
-            }
-            
-            .cta-section {
-                padding: 40px 25px;
-            }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-    </style>
+    <title>Chinmoy Ray Shaishab — Mechanical Engineer | CFD, FEA & Scientific ML</title>
+    <meta name="description" content="Portfolio of Chinmoy Ray Shaishab, BUET mechanical engineering student and R&D intern at Cybernetics Hi-Tech Solutions, working on CFD, FEA, machine-learning surrogate models, UAVs and robotics.">
+    <meta name="author" content="Chinmoy Ray Shaishab">
+    <meta property="og:title" content="Chinmoy Ray Shaishab — Mechanical Engineer | CFD, FEA & Scientific ML">
+    <meta property="og:description" content="Portfolio of Chinmoy Ray Shaishab, BUET mechanical engineering student and R&D intern at Cybernetics Hi-Tech Solutions, working on CFD, FEA, machine-learning surrogate models, UAVs and robotics.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://crsthel0ser.github.io/CRSTheL0seR-github.io/">
+    <meta property="og:image" content="https://crsthel0ser.github.io/CRSTheL0seR-github.io/assets/img/profile.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ECR%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <!-- Navigation -->
-        <nav class="navbar">
+    <nav class="site-nav" aria-label="Main">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html"><span class="brand-mark">CR</span><span>Chinmoy Ray Shaishab</span></a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
             <div class="nav-links">
-                <a href="index.html" class="nav-link active">
-                    <i class="fas fa-home"></i> Home
-                </a>
-                <a href="experience.html" class="nav-link">
-                    <i class="fas fa-briefcase"></i> Experience
-                </a>
-                <a href="projects.html" class="nav-link">
-                    <i class="fas fa-project-diagram"></i> Projects
-                </a>
-                <a href="skills.html" class="nav-link">
-                    <i class="fas fa-cogs"></i> Skills
-                </a>
-                <a href="education.html" class="nav-link">
-                    <i class="fas fa-graduation-cap"></i> Education
-                </a>
-                <a href="publications.html" class="nav-link">
-                    <i class="fas fa-file-alt"></i> Publications
-                </a>
-                <a href="contact.html" class="nav-link">
-                    <i class="fas fa-envelope"></i> Contact
-                </a>
-            </div>
-        </nav>
-
-        <!-- Header -->
-        <header>
-            <div class="profile-img">
-                <i class="fas fa-user-graduate"></i>
-            </div>
-            <h1>Chinmoy Ray Shaishab</h1>
-            <p class="subtitle">Mechanical Engineering Student • Simulation Enthusiast</p>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <span>+8801773719786</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>chinmoyndc@gmail.com</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>BUET, Dhaka-1000</span>
-                </div>
-            </div>
-        </header>
-
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <h2>Welcome to My Engineering Portfolio</h2>
-            <p class="hero-description">
-                Highly motivated and technically adept mechanical engineering student at BUET with strong hands-on experience in CAD, CAE, FEM, and advanced simulation tools. Demonstrated expertise through leadership roles in university projects and competitive engineering teams such as BUET Mars Rover and Formula Student.
-            </p>
-        </section>
-
-        <!-- Quick Stats -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <span class="stat-number">5+</span>
-                <span class="stat-label">Years Experience</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number">15+</span>
-                <span class="stat-label">Software Tools</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number">10+</span>
-                <span class="stat-label">Major Projects</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number">6+</span>
-                <span class="stat-label">Certifications</span>
+                <a href="index.html" class="active" aria-current="page">Home</a>
+                <a href="experience.html">Experience</a>
+                <a href="publications.html">Research</a>
+                <a href="projects.html">Projects</a>
+                <a href="skills.html">Skills</a>
+                <a href="education.html">Education</a>
+                <a href="contact.html">Contact</a>
+                <a class="nav-cv" href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
             </div>
         </div>
-
-        <!-- Feature Cards -->
-        <div class="feature-cards">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-briefcase"></i>
+    </nav>
+    <header class="hero has-cover">
+        <div class="container">
+            <div>
+                <div class="hero-photo"><img src="assets/img/profile.jpg" alt="Chinmoy Ray Shaishab" width="132" height="132" onerror="this.parentNode.style.display='none'"></div>
+                <span class="eyebrow">Mechanical Engineer &middot; Simulation &amp; Scientific ML</span>
+                <h1>Chinmoy Ray<br><span class="grad">Shaishab</span></h1>
+                <p class="lead">Mechanical engineering student at BUET and R&amp;D intern at Cybernetics Hi-Tech Solutions. I work where simulation meets machine learning&nbsp;&mdash; CFD, FEA and surrogate models for electronics cooling, UAVs and robotic systems.</p>
+                <div class="hero-meta">
+                    <a href="mailto:chinmoyndc@gmail.com"><i class="fas fa-envelope"></i> chinmoyndc@gmail.com</a>
+                    <span><i class="fas fa-location-dot"></i> Dhaka, Bangladesh</span>
+                    <a href="https://github.com/CRSTheL0seR?tab=repositories" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
                 </div>
-                <h3>Professional Experience</h3>
-                <p>From Technical Leader at BUET Formula Student Team to Simulation Lead at Mars Rover Team, explore my diverse professional journey and leadership roles.</p>
-                <a href="experience.html" class="feature-link">
-                    View Experience <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-project-diagram"></i>
+                <div class="btn-row">
+                    <a class="btn btn-primary" href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
+                    <a class="btn btn-ghost" href="publications.html"><i class="fas fa-flask"></i> See my research</a>
+                    <a class="btn btn-ghost" href="contact.html"><i class="fas fa-paper-plane"></i> Get in touch</a>
                 </div>
-                <h3>Engineering Projects</h3>
-                <p>Discover innovative projects like Chimera Morphobot and AQUASOL Solar Desalinizer, showcasing multidisciplinary engineering solutions.</p>
-                <a href="projects.html" class="feature-link">
-                    Explore Projects <i class="fas fa-arrow-right"></i>
-                </a>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-cogs"></i>
+            <aside class="hero-card" aria-label="Currently">
+                <h3>// Currently</h3>
+                <div class="now-item">
+                    <i class="fas fa-helicopter"></i>
+                    <div><strong>R&amp;D Intern (Mechanical)</strong><span>Cybernetics Hi-Tech Solutions &mdash; UAV design, drone CFD, EOD-ROV development</span></div>
                 </div>
-                <h3>Technical Skills</h3>
-                <p>Master of CAD, CAE, FEM, and simulation tools including SolidWorks, ANSYS, COMSOL, and programming in MATLAB, Python, and C++.</p>
-                <a href="skills.html" class="feature-link">
-                    View Skills <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-graduation-cap"></i>
+                <div class="now-item">
+                    <i class="fas fa-microchip"></i>
+                    <div><strong>Undergraduate thesis</strong><span>CFD + ML pin-fin heat-sink optimization with a physics-embedded GNN</span></div>
                 </div>
-                <h3>Education & Certifications</h3>
-                <p>BUET Mechanical Engineering student with multiple professional certifications in SOLIDWORKS, ANSYS, and advanced simulation techniques.</p>
-                <a href="education.html" class="feature-link">
-                    View Education <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-file-alt"></i>
+                <div class="now-item">
+                    <i class="fas fa-water"></i>
+                    <div><strong>Undergraduate research</strong><span>Multi-objective optimization of interconnected mini-channel heat sinks</span></div>
                 </div>
-                <h3>Research & Publications</h3>
-                <p>Published research on thermal comfort systems and intelligent cooling solutions, presented at international engineering conferences.</p>
-                <a href="publications.html" class="feature-link">
-                    Read Publications <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-rocket"></i>
+                <div class="now-item">
+                    <i class="fas fa-users"></i>
+                    <div><strong>Joint Secretary</strong><span>IMechE BUET Student Chapter</span></div>
                 </div>
-                <h3>Innovation & Leadership</h3>
-                <p>Leading technical teams in competitive robotics, Formula Student racing, and Mars Rover challenges with innovative engineering solutions.</p>
-                <a href="experience.html" class="feature-link">
-                    See Leadership <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
+            </aside>
         </div>
+    </header>
 
-        <!-- CTA Section -->
-        <section class="cta-section">
-            <h2>Ready to Collaborate?</h2>
-            <p>Let's work together on innovative mechanical engineering solutions and cutting-edge simulation projects.</p>
-            <div class="cta-buttons">
-                <a href="contact.html" class="cta-button">
-                    <i class="fas fa-envelope"></i> Get In Touch
-                </a>
-                <a href="projects.html" class="cta-button">
-                    <i class="fas fa-download"></i> View My Work
-                </a>
+    <main>
+        <section class="section-tight">
+            <div class="container">
+                <div class="award-banner reveal">
+                    <div class="medal"><i class="fas fa-medal"></i></div>
+                    <div>
+                        <span class="badge gold">Global Undergraduate Awards 2025</span>
+                        <h3 style="margin-top:8px">The Thomas Clarkson Bronze Medal &mdash; Highly Commended, Engineering</h3>
+                        <p>Awarded for <strong>Chimera &mdash; A Multimodal Mobility Morphobot</strong>, a robot that drives like a ground vehicle and flies like a drone.</p>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/178v_6FbGdtICeHO_ex0tVgq-9zklwQQM/view" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> View award</a>
+                </div>
+
+                <div class="stats reveal" style="margin-top:22px">
+                    <div class="stat"><div class="num">4</div><div class="label">Research projects in CFD, FEA &amp; scientific ML</div></div>
+                    <div class="stat"><div class="num">3</div><div class="label">Industry roles &mdash; two R&amp;D internships and an industrial training</div></div>
+                    <div class="stat"><div class="num">8</div><div class="label">Certificates incl. CSWA &amp; SOLIDWORKS Simulation</div></div>
+                    <div class="stat"><div class="num">2</div><div class="label">Awards &mdash; GUA 2025 medal and ChemE Car 2nd runner-up</div></div>
+                </div>
             </div>
         </section>
-    </div>
 
-    <script>
-        // Add smooth scrolling for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head section-head-row">
+                    <div>
+                        <span class="eyebrow">Selected work</span>
+                        <h2>Featured research &amp; projects</h2>
+                        <p>A few pieces that show how I approach problems: simulate, validate, then build.</p>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="projects.html">All projects <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="grid-3">
+                    <article class="card hoverable reveal">
+                        <div class="card-icon"><i class="fas fa-diagram-project"></i></div>
+                        <span class="badge" style="align-self:flex-start;margin-bottom:12px">Thesis &middot; 2026</span>
+                        <h3>Pin-fin heat-sink optimization with a physics-embedded GNN</h3>
+                        <p>196-case parametric CFD study for Intel&reg; Core&trade; i9 hotspot cooling, with ML surrogates benchmarked under leave-one-out CV &mdash; XGBoost reached R&sup2; = 0.826 overall.</p>
+                        <a class="card-link" href="publications.html#thesis">Read more <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                    <article class="card hoverable reveal">
+                        <div class="card-icon"><i class="fas fa-robot"></i></div>
+                        <span class="badge gold" style="align-self:flex-start;margin-bottom:12px">Award-winning &middot; ME 366</span>
+                        <h3>Chimera &mdash; a multimodal mobility morphobot</h3>
+                        <p>A quadrotor whose guarded rotors double as wheels. I designed the vehicle-to-drone gear train, arms, wheels and body, and wrote the Arduino mode-switching code.</p>
+                        <a class="card-link" href="projects.html#chimera">Watch &amp; read <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                    <article class="card hoverable reveal">
+                        <div class="card-icon"><i class="fas fa-gear"></i></div>
+                        <span class="badge" style="align-self:flex-start;margin-bottom:12px">Research &middot; 2025</span>
+                        <h3>Double-enveloping worm gear for robotic actuators</h3>
+                        <p>A corrected globoidal worm-gear design method, eight CAD iterations, ANSYS FEA validation and a physically manufactured prototype for man-portable ROV and EOD robots.</p>
+                        <a class="card-link" href="publications.html#worm-gear">Read more <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-        // Add parallax effect to header
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const header = document.querySelector('header');
-            const rate = scrolled * -0.1;
-            header.style.transform = `translateY(${rate}px)`;
-        });
+        <section class="section">
+            <div class="container grid-2" style="align-items:start">
+                <div class="reveal">
+                    <div class="section-head" style="margin-bottom:22px">
+                        <span class="eyebrow">Research interests</span>
+                        <h2>What I want to work on</h2>
+                    </div>
+                    <div class="chip-cloud">
+                        <span class="chip"><i class="fas fa-microchip"></i> Microelectronics cooling</span>
+                        <span class="chip"><i class="fas fa-wind"></i> CFD</span>
+                        <span class="chip"><i class="fas fa-cube"></i> Finite element analysis</span>
+                        <span class="chip"><i class="fas fa-brain"></i> Deep learning</span>
+                        <span class="chip"><i class="fas fa-chart-line"></i> Machine learning</span>
+                        <span class="chip"><i class="fas fa-robot"></i> Robotics</span>
+                        <span class="chip"><i class="fas fa-layer-group"></i> Additive manufacturing</span>
+                        <span class="chip"><i class="fas fa-border-all"></i> Composite materials</span>
+                        <span class="chip"><i class="fas fa-atom"></i> Molecular dynamics</span>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="section-head" style="margin-bottom:22px">
+                        <span class="eyebrow">Explore</span>
+                        <h2>More about me</h2>
+                    </div>
+                    <div class="grid-2" style="gap:14px">
+                        <a class="cert" href="experience.html"><div class="ci"><i class="fas fa-briefcase"></i></div><div><strong>Experience</strong><span>Internships, Formula Student, Mars Rover</span></div></a>
+                        <a class="cert" href="publications.html"><div class="ci"><i class="fas fa-flask"></i></div><div><strong>Research</strong><span>Publication and four research projects</span></div></a>
+                        <a class="cert" href="skills.html"><div class="ci"><i class="fas fa-screwdriver-wrench"></i></div><div><strong>Skills</strong><span>ANSYS suite, SOLIDWORKS, Python ML</span></div></a>
+                        <a class="cert" href="education.html"><div class="ci"><i class="fas fa-graduation-cap"></i></div><div><strong>Education</strong><span>BUET, certificates and awards</span></div></a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        // Add intersection observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        <section class="section" style="padding-top:0">
+            <div class="container">
+                <div class="cta reveal">
+                    <div>
+                        <h2>Open to research and engineering roles</h2>
+                        <p>Interested in thermal management, simulation-driven design or scientific machine learning? I'd be glad to talk.</p>
+                    </div>
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="contact.html"><i class="fas fa-paper-plane"></i> Contact me</a>
+                        <a class="btn btn-ghost" href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Animate feature cards on scroll
-        document.querySelectorAll('.feature-card, .stat-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
-        });
-    </script>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>&copy; <span id="year">2026</span> Chinmoy Ray Shaishab &middot; Mechanical Engineering, BUET</div>
+            <div class="footer-links">
+                <a href="mailto:chinmoyndc@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+                <a href="https://github.com/CRSTheL0seR?tab=repositories" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                <a href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>

@@ -3,581 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Experience - Chinmoy Ray Shaishab</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Navigation Bar */
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 50px;
-            padding: 15px 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 20px;
-            z-index: 100;
-        }
-
-        .nav-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            padding: 10px 20px;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .page-header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            margin-bottom: 40px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .page-header h1 {
-            font-size: 3em;
-            margin-bottom: 15px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .page-header p {
-            font-size: 1.2em;
-            color: #666;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .timeline {
-            position: relative;
-            padding: 20px 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: linear-gradient(to bottom, #667eea, #764ba2);
-            transform: translateX(-50%);
-        }
-
-        .timeline-item {
-            margin-bottom: 50px;
-            position: relative;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-right: 55%;
-        }
-
-        .timeline-item:nth-child(even) .timeline-content {
-            margin-left: 55%;
-        }
-
-        .timeline-marker {
-            position: absolute;
-            left: 50%;
-            top: 30px;
-            width: 20px;
-            height: 20px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border: 4px solid white;
-            border-radius: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
-        }
-
-        .timeline-content {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            position: relative;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content::before {
-            content: '';
-            position: absolute;
-            right: -15px;
-            top: 30px;
-            width: 0;
-            height: 0;
-            border: 15px solid transparent;
-            border-left-color: rgba(255, 255, 255, 0.95);
-        }
-
-        .timeline-item:nth-child(even) .timeline-content::before {
-            content: '';
-            position: absolute;
-            left: -15px;
-            top: 30px;
-            width: 0;
-            height: 0;
-            border: 15px solid transparent;
-            border-right-color: rgba(255, 255, 255, 0.95);
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .job-title {
-            font-size: 1.4em;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        .company {
-            color: #667eea;
-            font-weight: 500;
-            font-size: 1.1em;
-        }
-
-        .location {
-            color: #888;
-            font-size: 0.9em;
-            margin-top: 5px;
-        }
-
-        .date-badge {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 25px;
-            font-size: 0.9em;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .job-description {
-            color: #555;
-            margin-bottom: 20px;
-            font-style: italic;
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            border-left: 4px solid #667eea;
-        }
-
-        .responsibilities {
-            list-style: none;
-        }
-
-        .responsibilities li {
-            margin-bottom: 12px;
-            position: relative;
-            padding-left: 25px;
-            color: #555;
-            line-height: 1.6;
-        }
-
-        .responsibilities li::before {
-            content: '🚀';
-            position: absolute;
-            left: 0;
-            top: 0;
-        }
-
-        .skills-used {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .skills-used h4 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 1em;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill-tag {
-            background: linear-gradient(45deg, #4ecdc4, #44a08d);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 0.8em;
-            font-weight: 500;
-        }
-
-        .current-role {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .current-role::before {
-            content: 'CURRENT';
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 0.7em;
-            font-weight: bold;
-            z-index: 1;
-        }
-
-        @media (max-width: 768px) {
-            .timeline::before {
-                left: 30px;
-            }
-
-            .timeline-marker {
-                left: 30px;
-            }
-
-            .timeline-item:nth-child(odd) .timeline-content,
-            .timeline-item:nth-child(even) .timeline-content {
-                margin-left: 70px;
-                margin-right: 0;
-            }
-
-            .timeline-item:nth-child(odd) .timeline-content::before,
-            .timeline-item:nth-child(even) .timeline-content::before {
-                left: -15px;
-                right: auto;
-                border-left-color: transparent;
-                border-right-color: rgba(255, 255, 255, 0.95);
-            }
-
-            .job-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .container {
-                padding: 15px;
-            }
-
-            .page-header {
-                padding: 30px 20px;
-            }
-
-            .page-header h1 {
-                font-size: 2.2em;
-            }
-        }
-    </style>
+    <title>Experience — Chinmoy Ray Shaishab</title>
+    <meta name="description" content="Industry internships in UAV and ROV R&D, industrial training, and technical leadership on BUET's Formula Student and Mars Rover teams.">
+    <meta name="author" content="Chinmoy Ray Shaishab">
+    <meta property="og:title" content="Experience — Chinmoy Ray Shaishab">
+    <meta property="og:description" content="Industry internships in UAV and ROV R&D, industrial training, and technical leadership on BUET's Formula Student and Mars Rover teams.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://crsthel0ser.github.io/CRSTheL0seR-github.io/experience.html">
+    <meta property="og:image" content="https://crsthel0ser.github.io/CRSTheL0seR-github.io/assets/img/profile.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ECR%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <!-- Navigation -->
-        <nav class="navbar">
+    <nav class="site-nav" aria-label="Main">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html"><span class="brand-mark">CR</span><span>Chinmoy Ray Shaishab</span></a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
             <div class="nav-links">
-                <a href="index.html" class="nav-link">
-                    <i class="fas fa-home"></i> Home
-                </a>
-                <a href="experience.html" class="nav-link active">
-                    <i class="fas fa-briefcase"></i> Experience
-                </a>
-                <a href="projects.html" class="nav-link">
-                    <i class="fas fa-project-diagram"></i> Projects
-                </a>
-                <a href="skills.html" class="nav-link">
-                    <i class="fas fa-cogs"></i> Skills
-                </a>
-                <a href="education.html" class="nav-link">
-                    <i class="fas fa-graduation-cap"></i> Education
-                </a>
-                <a href="publications.html" class="nav-link">
-                    <i class="fas fa-file-alt"></i> Publications
-                </a>
-                <a href="contact.html" class="nav-link">
-                    <i class="fas fa-envelope"></i> Contact
-                </a>
-            </div>
-        </nav>
-
-        <!-- Page Header -->
-        <header class="page-header">
-            <h1><i class="fas fa-briefcase"></i> Professional Experience</h1>
-            <p>Journey through my professional growth in mechanical engineering, simulation, and technical leadership across prestigious teams and organizations.</p>
-        </header>
-
-        <!-- Timeline -->
-        <div class="timeline">
-            <!-- Technical Leader - Current -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content current-role">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Technical Leader</div>
-                            <div class="company">Automaestro, BUET Formula Student Team</div>
-                            <div class="location">BUET, Dhaka-1000</div>
-                        </div>
-                        <div class="date-badge">Aug. 2023 - Present</div>
-                    </div>
-                    <div class="job-description">
-                        Leading technical initiatives in Formula Student racing team, focusing on advanced simulation, design optimization, and manufacturing processes for high-performance racing vehicles.
-                    </div>
-                    <ul class="responsibilities">
-                        <li>Instructed and mentored team members on ANSYS Simulation Tools, improving team's technical capabilities</li>
-                        <li>Led Steering Knuckle Design project from concept to manufacturing, ensuring optimal performance and safety</li>
-                        <li>Conducted comprehensive simulation and optimization of Bell Crank components using advanced FEA techniques</li>
-                        <li>Collaborated with CNC manufacturing processes to ensure design feasibility and precision</li>
-                        <li>Served as key member of Chassis Sub-team, contributing to overall vehicle dynamics and structural integrity</li>
-                    </ul>
-                    <div class="skills-used">
-                        <h4>Technologies & Tools Used:</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">ANSYS</span>
-                            <span class="skill-tag">FEA</span>
-                            <span class="skill-tag">SolidWorks</span>
-                            <span class="skill-tag">CNC Manufacturing</span>
-                            <span class="skill-tag">Vehicle Dynamics</span>
-                            <span class="skill-tag">Team Leadership</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Simulation Lead - Current -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content current-role">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Simulation Lead</div>
-                            <div class="company">Team Interplanetar-BUET Mars Rover Team</div>
-                            <div class="location">BUET, Dhaka-1000</div>
-                        </div>
-                        <div class="date-badge">2022 - 2025</div>
-                    </div>
-                    <div class="job-description">
-                        Spearheading simulation efforts for Mars Rover competitions, designing and optimizing rover systems for extreme terrain navigation and mission requirements.
-                    </div>
-                    <ul class="responsibilities">
-                        <li>Organized and instructed comprehensive SOLIDWORKS 3D Design workshops for over 100 graduating students</li>
-                        <li>Served as Design and Simulation Lead at International Rover Design Challenge (IRDC) 2023</li>
-                        <li>Engineered and simulated innovative Rocker-Bogie suspension system for University Rover Challenge (URC) 2023</li>
-                        <li>Conducted stress analysis and optimization studies for rover components operating in Martian conditions</li>
-                        <li>Mentored junior team members in CAD design principles and simulation methodologies</li>
-                    </ul>
-                    <div class="skills-used">
-                        <h4>Technologies & Tools Used:</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">SOLIDWORKS</span>
-                            <span class="skill-tag">Rover Design</span>
-                            <span class="skill-tag">Suspension Systems</span>
-                            <span class="skill-tag">3D Modeling</span>
-                            <span class="skill-tag">Workshop Training</span>
-                            <span class="skill-tag">Competition Design</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Joint Secretary - Current -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content current-role">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Joint Secretary</div>
-                            <div class="company">IMechE BUET Student Chapter</div>
-                            <div class="location">BUET, Dhaka-1000</div>
-                        </div>
-                        <div class="date-badge">Jun. 2023 - Present</div>
-                    </div>
-                    <div class="job-description">
-                        Organizing technical workshops and educational programs to enhance mechanical engineering knowledge and practical skills among students at BUET.
-                    </div>
-                    <ul class="responsibilities">
-                        <li>Designed and conducted comprehensive Drone Workshop, covering aerodynamics, control systems, and manufacturing</li>
-                        <li>Coordinated with industry professionals to bring real-world insights to student community</li>
-                        <li>Managed event logistics and technical content for workshops and seminars</li>
-                        <li>Served as Junior Executive, contributing to chapter's strategic planning and growth initiatives</li>
-                        <li>Facilitated knowledge sharing sessions between students and faculty members</li>
-                    </ul>
-                    <div class="skills-used">
-                        <h4>Technologies & Tools Used:</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Drone Technology</span>
-                            <span class="skill-tag">Workshop Management</span>
-                            <span class="skill-tag">Event Coordination</span>
-                            <span class="skill-tag">Public Speaking</span>
-                            <span class="skill-tag">Technical Training</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Industrial Trainee -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Industrial Trainee</div>
-                            <div class="company">Berger Paints Bangladesh Limited</div>
-                            <div class="location">Dhaka Factory, Nabinagar, Savar, Dhaka</div>
-                        </div>
-                        <div class="date-badge">10 Mar. 2025 - 23 Mar. 2025</div>
-                    </div>
-                    <div class="job-description">
-                        Comprehensive industrial training program focusing on manufacturing processes, plant operations, and industrial problem-solving in paint manufacturing industry.
-                    </div>
-                    <ul class="responsibilities">
-                        <li>Analyzed and visualized representation of chemical reaction and process plant operations</li>
-                        <li>Monitored real-time manufacturing processes and quality control procedures</li>
-                        <li>Gained hands-on experience with production line operations and equipment maintenance</li>
-                        <li>Applied engineering principles to identify and solve industrial production challenges</li>
-                        <li>Collaborated with plant engineers to optimize process efficiency and safety protocols</li>
-                    </ul>
-                    <div class="skills-used">
-                        <h4>Technologies & Tools Used:</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Process Engineering</span>
-                            <span class="skill-tag">Manufacturing</span>
-                            <span class="skill-tag">Quality Control</span>
-                            <span class="skill-tag">Industrial Safety</span>
-                            <span class="skill-tag">Plant Operations</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Technical Executive -->
-            <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Technical Executive</div>
-                            <div class="company">BUET Automobile Club</div>
-                            <div class="location">BUET, Dhaka-1000</div>
-                        </div>
-                        <div class="date-badge">2022 - 2024</div>
-                    </div>
-                    <div class="job-description">
-                        Contributing to automotive education and competition organization, fostering technical excellence and innovation in automotive engineering among students.
-                    </div>
-                    <ul class="responsibilities">
-                        <li>Developed and set challenging questions for CAD Contest 2023, testing participants' design skills</li>
-                        <li>Served on the Organizing Committee for Autofest 2024, managing technical competitions and exhibitions</li>
-                        <li>Coordinated with automotive industry professionals for guest lectures and workshops</li>
-                        <li>Mentored students in automotive design principles and CAD applications</li>
-                        <li>Facilitated networking opportunities between students and automotive industry experts</li>
-                    </ul>
-                    <div class="skills-used">
-                        <h4>Technologies & Tools Used:</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">CAD Design</span>
-                            <span class="skill-tag">Automotive Engineering</span>
-                            <span class="skill-tag">Event Management</span>
-                            <span class="skill-tag">Competition Planning</span>
-                            <span class="skill-tag">Technical Assessment</span>
-                        </div>
-                    </div>
-                </div>
+                <a href="index.html">Home</a>
+                <a href="experience.html" class="active" aria-current="page">Experience</a>
+                <a href="publications.html">Research</a>
+                <a href="projects.html">Projects</a>
+                <a href="skills.html">Skills</a>
+                <a href="education.html">Education</a>
+                <a href="contact.html">Contact</a>
+                <a class="nav-cv" href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
             </div>
         </div>
-    </div>
+    </nav>
+    <header class="page-hero">
+        <div class="container">
+            <span class="eyebrow">Experience</span>
+            <h1>Industry R&amp;D and team leadership</h1>
+            <p>Two R&amp;D internships designing UAVs and remotely operated vehicles, an industrial training at Berger Paints, and several years leading simulation work on BUET's competition teams.</p>
+        </div>
+    </header>
 
-    <script>
-        // Add smooth scrolling for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Work experience</span>
+                    <h2>Industry</h2>
+                </div>
+                <div class="timeline">
+                    <div class="t-item current reveal">
+                        <div class="t-card">
+                            <div class="t-head">
+                                <div>
+                                    <h3>Research &amp; Development Intern (Mechanical)</h3>
+                                    <div class="org"><a href="https://cyberneticsbd.com/" target="_blank" rel="noopener">Cybernetics Hi-Tech Solutions (Pvt.) Ltd.</a></div>
+                                </div>
+                                <div class="when">01/2025 &ndash; Present<br>Dhaka, Bangladesh</div>
+                            </div>
+                            <ul class="points">
+                                <li>Designed quadcopter and fixed-wing VTOL UAV platforms.</li>
+                                <li>Ran aerodynamic CFD analysis on drones and calculated runway length requirements.</li>
+                                <li>Worked on development and analysis of an EOD-ROV (Explosive Ordnance Disposal Remotely Operated Vehicle).</li>
+                                <li>Gained hands-on experience in composite fabrication in the company's lab.</li>
+                            </ul>
+                            <div class="tags">
+                                <span class="tag">UAV design</span><span class="tag">Drone CFD</span><span class="tag">EOD-ROV</span><span class="tag">Composite fabrication</span><span class="tag">SOLIDWORKS</span><span class="tag">ANSYS</span>
+                            </div>
+                        </div>
+                    </div>
 
-        // Animate timeline items on scroll
-        const observerOptions = {
-            threshold: 0.2,
-            rootMargin: '0px 0px -50px 0px'
-        };
+                    <div class="t-item reveal">
+                        <div class="t-card">
+                            <div class="t-head">
+                                <div>
+                                    <h3>Research &amp; Development Intern (Mechanical)</h3>
+                                    <div class="org"><a href="https://www.spectrum-bd.com/" target="_blank" rel="noopener">Spectrum Engineering Consortium (Pvt.) Ltd.</a></div>
+                                </div>
+                                <div class="when">07/2024 &ndash; 12/2024<br>Dhaka, Bangladesh</div>
+                            </div>
+                            <ul class="points">
+                                <li>Designed quadcopter and fixed-wing VTOL UAV platforms.</li>
+                                <li>Ran aerodynamic CFD analysis on drones and calculated runway length requirements.</li>
+                                <li>Contributed to ROV development.</li>
+                                <li>Used CFD and XFOIL analysis to select the optimal airfoil for given operating conditions.</li>
+                            </ul>
+                            <div class="tags">
+                                <span class="tag">UAV design</span><span class="tag">XFOIL</span><span class="tag">Airfoil selection</span><span class="tag">CFD</span><span class="tag">ROV</span>
+                            </div>
+                        </div>
+                    </div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+                    <div class="t-item reveal">
+                        <div class="t-card">
+                            <div class="t-head">
+                                <div>
+                                    <h3>Industrial Trainee</h3>
+                                    <div class="org"><a href="https://www.bergerbd.com/" target="_blank" rel="noopener">Berger Paints Bangladesh Limited</a></div>
+                                </div>
+                                <div class="when">10 &ndash; 23 March 2025<br>Dhaka Factory, Nabinagar, Savar</div>
+                            </div>
+                            <ul class="points">
+                                <li>Visualized the reaction and process-plant layout of a paint manufacturing facility.</li>
+                                <li>Monitored manufacturing processes and worked alongside the production lines.</li>
+                                <li>Took part in solving industrial production problems.</li>
+                            </ul>
+                            <div class="tags">
+                                <span class="tag plain">Process engineering</span><span class="tag plain">Manufacturing</span><span class="tag plain">Plant operations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        // Set initial state and observe timeline items
-        document.querySelectorAll('.timeline-content').forEach(item => {
-            item.style.opacity = '0';
-            item.style.transform = 'translateY(30px)';
-            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(item);
-        });
-    </script>
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Leadership &amp; teams</span>
+                    <h2>Competition teams and student organizations</h2>
+                    <p>Where I learned to teach simulation tools, take designs to manufacturing and work to competition deadlines.</p>
+                </div>
+                <div class="timeline">
+                    <div class="t-item reveal">
+                        <div class="t-card">
+                            <div class="t-head">
+                                <div>
+                                    <h3>Technical Leader</h3>
+                                    <div class="org"><a href="https://automaestro.org/" target="_blank" rel="noopener">Automaestro, BUET Formula Student Team</a></div>
+                                </div>
+                                <div class="when">08/2023 &ndash; 2025<br>Dhaka, Bangladesh</div>
+                            </div>
+                            <ul class="points">
+                                <li>Instructed team members on ANSYS simulation tools.</li>
+                                <li>Worked on steering knuckle design, simulation and manufacturing.</li>
+                                <li>Simulated and optimized the bell crank and took it through CNC manufacturing.</li>
+                                <li>Member of the chassis sub-team.</li>
+                            </ul>
+                            <div class="tags">
+                                <span class="tag">ANSYS Mechanical</span><span class="tag">Steering knuckle</span><span class="tag">Bell crank</span><span class="tag">CNC</span><span class="tag">Chassis</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-item reveal">
+                        <div class="t-card">
+                            <div class="t-head">
+                                <div>
+                                    <h3>Simulation Lead</h3>
+                                    <div class="org"><a href="https://buetinterplanetar.com/" target="_blank" rel="noopener">Team Interplanetar &mdash; BUET Mars Rover Team</a></div>
+                                </div>
+                                <div class="when">2022 &ndash; 2025</div>
+                            </div>
+                            <ul class="points">
+                                <li>Taught the SOLIDWORKS 3D design tool to 100 graduating students in a course organized by Team Interplanetar.</li>
+                                <li>Design and Simulation Lead at the International Rover Design Challenge (IRDC) 2023.</li>
+                                <li>Designed and simulated the rocker-bogie suspension for the University Rover Challenge (URC) 2023.</li>
+                            </ul>
+                            <div class="tags">
+                                <span class="tag">SOLIDWORKS</span><span class="tag">Rocker-bogie</span><span class="tag">IRDC 2023</span><span class="tag">URC 2023</span><span class="tag">Teaching</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-item reveal">
+                        <div class="t-card">
+                            <div class="t-head">
+                                <div>
+                                    <h3>Joint Secretary</h3>
+                                    <div class="org"><a href="https://nearyou.imeche.org/near-you/southern-asia/bangladesh" target="_blank" rel="noopener">IMechE BUET Student Chapter</a></div>
+                                </div>
+                                <div class="when">06/2023 &ndash; Present<br>Dhaka, Bangladesh</div>
+                            </div>
+                            <ul class="points">
+                                <li>Instructed a drone workshop organized by the chapter.</li>
+                                <li>Previously served as Junior Executive.</li>
+                            </ul>
+                            <div class="tags">
+                                <span class="tag plain">Workshops</span><span class="tag plain">Drones</span><span class="tag plain">Event organization</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-item reveal">
+                        <div class="t-card">
+                            <div class="t-head">
+                                <div>
+                                    <h3>Technical Executive</h3>
+                                    <div class="org"><a href="https://buetautomobile.club/" target="_blank" rel="noopener">BUET Automobile Club</a></div>
+                                </div>
+                                <div class="when">2022 &ndash; 2024</div>
+                            </div>
+                            <ul class="points">
+                                <li>Question setter for CAD Contest 2023.</li>
+                                <li>Organizing committee member, Autofest 2024.</li>
+                            </ul>
+                            <div class="tags">
+                                <span class="tag plain">CAD contest</span><span class="tag plain">Autofest 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="cta reveal">
+                    <div>
+                        <h2>Want the one-page version?</h2>
+                        <p>Everything here is also in my CV, along with research, certificates and references.</p>
+                    </div>
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
+                        <a class="btn btn-ghost" href="contact.html"><i class="fas fa-paper-plane"></i> Contact</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>&copy; <span id="year">2026</span> Chinmoy Ray Shaishab &middot; Mechanical Engineering, BUET</div>
+            <div class="footer-links">
+                <a href="mailto:chinmoyndc@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+                <a href="https://github.com/CRSTheL0seR?tab=repositories" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                <a href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
