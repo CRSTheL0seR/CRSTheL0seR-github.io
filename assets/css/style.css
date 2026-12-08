@@ -690,7 +690,7 @@ ul { list-style: none; }
 /* Top of the photo always shown in full; bottom trimmed just below the hands */
 .cover-banner img {
     width: 100%;
-    aspect-ratio: 1900 / 850;
+    aspect-ratio: 1900 / 1130;
     object-fit: cover;
     object-position: center top;
     display: block;
