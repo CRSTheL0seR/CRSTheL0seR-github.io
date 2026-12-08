@@ -37,7 +37,7 @@
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             var d = new FormData(form);
-            var subject = (d.get('subject') || 'Portfolio enquiry') + ' — ' + d.get('name');
+            var subject = (d.get('subject') || 'Portfolio enquiry') + ' from ' + d.get('name');
             var body = 'Name: ' + d.get('name') + '\n' +
                 'Email: ' + d.get('email') + '\n' +
                 (d.get('organization') ? 'Organization: ' + d.get('organization') + '\n' : '') +
