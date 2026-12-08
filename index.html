@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/style.css?v=4" rel="stylesheet">
 </head>
 <body>
     <nav class="site-nav" aria-label="Main">
@@ -35,11 +35,14 @@
             </div>
         </div>
     </nav>
-    <header class="hero has-cover">
+    <section class="cover-banner">
+        <img src="assets/img/cover.jpg" alt="Department of Mechanical Engineering, BUET" onerror="this.parentNode.style.display='none'">
+    </section>
+
+    <header class="hero profile-hero">
         <div class="container">
-            <div class="hero-spacer" aria-hidden="true"></div>
+            <div class="hero-photo-lg"><img src="assets/img/profile.jpg" alt="Chinmoy Ray Shaishab" width="520" height="520" onerror="this.parentNode.style.display='none'"></div>
             <div class="hero-text">
-                <div class="hero-photo"><img src="assets/img/profile.jpg" alt="Chinmoy Ray Shaishab" width="200" height="200" onerror="this.parentNode.style.display='none'"></div>
                 <span class="eyebrow">Mechanical Engineer &middot; Simulation &amp; Scientific ML</span>
                 <h1>Chinmoy Ray<br><span class="grad">Shaishab</span></h1>
                 <p class="lead">Mechanical engineering student at BUET and R&amp;D intern at Cybernetics Hi-Tech Solutions. I work where simulation meets machine learning, using CFD, FEA and surrogate models for electronics cooling, UAVs and robotic systems.</p>
@@ -199,6 +202,6 @@
             </div>
         </div>
     </footer>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
