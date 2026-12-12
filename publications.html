@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="assets/css/style.css?v=6" rel="stylesheet">
+    <link href="assets/css/style.css?v=8" rel="stylesheet">
 </head>
 <body>
     <nav class="site-nav" aria-label="Main">
@@ -93,30 +93,31 @@
                 <article class="feature reveal" id="thesis">
                     <div class="feature-top">
                         <div>
-                            <div class="badges"><span class="badge dark">Undergraduate thesis</span><span class="badge green">Ongoing</span></div>
-                            <h3>CFD and Machine-Learning-Assisted Pin-Fin Geometry Optimization by Physics-Embedded Graph Neural Network (PEGNN)</h3>
-                            <div class="sub">Department of Mechanical Engineering, BUET &middot; Supervisor: Dr. Abdul Aziz Shuvo</div>
+                            <div class="badges"><span class="badge dark">Undergraduate thesis</span><span class="badge green">Submitted Dec 2026</span></div>
+                            <h3>Geometric Optimization of Circular Pin-Fin Heat Sinks Using CFD and Machine Learning Surrogate Models</h3>
+                            <div class="sub">With Md. Hossain &middot; Department of Mechanical Engineering, BUET &middot; Supervisor: Dr. Abdul Aziz Shuvo</div>
                         </div>
-                        <div class="year">2026 &ndash; present</div>
+                        <div class="year">2026</div>
                     </div>
                     <div class="feature-body">
                         <div class="metrics">
-                            <div class="metric"><div class="v">196</div><div class="k">Parametric design cases</div></div>
-                            <div class="metric"><div class="v">21</div><div class="k">ANSYS Fluent training runs</div></div>
-                            <div class="metric"><div class="v">R&sup2; 0.826</div><div class="k">XGBoost, best overall</div></div>
-                            <div class="metric"><div class="v">5.8%</div><div class="k">XGBoost MAPE</div></div>
-                            <div class="metric"><div class="v">R&sup2; 0.968</div><div class="k">GPR on pressure drop</div></div>
+                            <div class="metric"><div class="v">196</div><div class="k">Pin-fin geometries</div></div>
+                            <div class="metric"><div class="v">64</div><div class="k">Conjugate CFD runs</div></div>
+                            <div class="metric"><div class="v">R&sup2; 0.92</div><div class="k">Pressure drop, kernel ridge</div></div>
+                            <div class="metric"><div class="v">5.1%</div><div class="k">MAPE, temperature rise (XGBoost)</div></div>
                         </div>
                         <ul class="points">
-                            <li>Set up a 196-case parametric CFD study varying pin diameter and spacing on a 35&times;35&nbsp;mm copper base, targeting hotspot cooling of an Intel&reg; Core&trade; i9 processor. Outputs: pressure drop, thermal resistance, temperature rise and pumping power.</li>
-                            <li>Established mesh independence on 10 representative cases and derived an element-count correlation, then ran 21 ANSYS Fluent 2024 R1 simulations as surrogate training data.
-                                <div><span class="formula">N = 1.73&times;10<sup>6</sup> &times; d<sup>&minus;1.68</sup> &times; s<sup>0.04</sup> &nbsp;(R&sup2; = 0.637)</span></div>
-                            </li>
-                            <li>Benchmarked XGBoost, Gaussian process regression, random forest and polynomial regression under leave-one-out cross-validation. XGBoost was best overall; GPR was strongest for pressure drop.</li>
+                            <li>Defined 196 water-cooled circular pin-fin geometries on a 35&times;35&nbsp;mm copper base by varying pin diameter and spacing from 0.40 to 1.05&nbsp;mm.</li>
+                            <li>Ran conjugate heat-transfer CFD in ANSYS Fluent 2024 R1 (RNG <em>k</em>&ndash;<em>&epsilon;</em>, 160&nbsp;W, 0.05&nbsp;kg/s), backed by an 80-run mesh-independence study and an element-count correlation.</li>
+                            <li>Trained and compared six surrogate models over 30 repeated stratified splits. Kernel ridge regression predicted pressure drop with <em>R</em>&sup2; = 0.92 &plusmn; 0.04; XGBoost predicted temperature rise with MAPE = 5.1%.</li>
+                            <li>Showed that automated data checking and more thermal data matter more than physics-loss terms for this small-data problem.</li>
                         </ul>
                     </div>
                     <div class="feature-foot">
-                        <div class="tags"><span class="tag">SOLIDWORKS</span><span class="tag">ANSYS Fluent</span><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">GPR</span><span class="tag">CNN</span><span class="tag">PINNs</span><span class="tag">GNN</span></div>
+                        <div class="tags"><span class="tag">SOLIDWORKS</span><span class="tag">ANSYS Fluent</span><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Kernel ridge</span><span class="tag">Neural networks</span></div>
+                        <div class="btn-row">
+                            <a class="btn btn-primary btn-sm" href="thesis.html"><i class="fas fa-book-open"></i> Thesis details &amp; figures</a>
+                        </div>
                     </div>
                 </article>
 
@@ -233,6 +234,6 @@
             </div>
         </div>
     </footer>
-    <script src="assets/js/main.js?v=6"></script>
+    <script src="assets/js/main.js?v=8"></script>
 </body>
 </html>

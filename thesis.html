@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undergraduate Thesis | Pin-Fin Heat Sink Optimization with CFD and ML | Chinmoy Ray Shaishab</title>
+    <meta name="description" content="BUET undergraduate thesis on geometric optimization of water-cooled circular pin-fin heat sinks using ANSYS Fluent CFD and machine-learning surrogate models.">
+    <meta name="author" content="Chinmoy Ray Shaishab">
+    <meta property="og:title" content="Undergraduate Thesis | Pin-Fin Heat Sink Optimization with CFD and ML | Chinmoy Ray Shaishab">
+    <meta property="og:description" content="BUET undergraduate thesis on geometric optimization of water-cooled circular pin-fin heat sinks using ANSYS Fluent CFD and machine-learning surrogate models.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://crsthel0ser.github.io/CRSTheL0seR-github.io/thesis.html">
+    <meta property="og:image" content="https://crsthel0ser.github.io/CRSTheL0seR-github.io/assets/img/profile.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ECR%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css?v=8" rel="stylesheet">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html"><span class="brand-mark">CR</span><span>Chinmoy Ray Shaishab</span></a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="experience.html">Experience</a>
+                <a href="publications.html" class="active" aria-current="page">Research</a>
+                <a href="projects.html">Projects</a>
+                <a href="skills.html">Skills</a>
+                <a href="education.html">Education</a>
+                <a href="contact.html">Contact</a>
+                <a class="nav-cv" href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
+            </div>
+        </div>
+    </nav>
+    <header class="page-hero">
+        <div class="container">
+            <div class="crumbs"><a href="publications.html"><i class="fas fa-arrow-left"></i> Research</a></div>
+            <span class="eyebrow">Undergraduate thesis &middot; BUET &middot; December 2026</span>
+            <h1>Geometric Optimization of Circular Pin-Fin Heat Sinks Using CFD and Machine Learning Surrogate Models</h1>
+            <p>Chinmoy Ray Shaishab and Md. Hossain &middot; Supervised by Dr. Abdul Aziz Shuvo, Assistant Professor, Department of Mechanical Engineering, BUET</p>
+            <div class="btn-row" style="margin-top:24px">
+                <a class="btn btn-primary" href="#results"><i class="fas fa-chart-line"></i> Jump to results</a>
+                <a class="btn btn-ghost" href="contact.html"><i class="fas fa-envelope"></i> Ask about this work</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-tight">
+            <div class="container">
+                <div class="metrics reveal" style="margin:0">
+                    <div class="metric"><div class="v">196</div><div class="k">Pin-fin geometries in the design space</div></div>
+                    <div class="metric"><div class="v">80</div><div class="k">Mesh-independence runs</div></div>
+                    <div class="metric"><div class="v">64</div><div class="k">Conjugate CFD runs (ANSYS Fluent)</div></div>
+                    <div class="metric"><div class="v">6</div><div class="k">Surrogate model families compared</div></div>
+                    <div class="metric"><div class="v">R&sup2; 0.92</div><div class="k">Pressure drop, kernel ridge</div></div>
+                    <div class="metric"><div class="v">5.1%</div><div class="k">MAPE, temperature rise (XGBoost)</div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container grid-2" style="align-items:start;gap:40px">
+                <div class="reveal">
+                    <div class="section-head" style="margin-bottom:18px">
+                        <span class="eyebrow">Overview</span>
+                        <h2>Why this problem</h2>
+                    </div>
+                    <div class="prose">
+                        <p>Modern electronics generate more heat in less space, so compact liquid-cooled heat sinks need geometry that balances cooling against pumping power. Finding that balance with CFD alone is slow, because every new geometry needs its own high-fidelity simulation.</p>
+                        <p>This thesis builds a combined CFD and machine-learning framework for water-cooled circular pin-fin heat sinks on a 35&nbsp;mm &times; 35&nbsp;mm copper base. Surrogate models learn the pressure drop and surface temperature rise directly from two design variables, the pin diameter <em>d</em> and the pin spacing <em>s</em>, so that new designs can be evaluated in milliseconds instead of hours.</p>
+                        <p>The study also asks how accurate a surrogate can be with only a few tens of CFD cases, how many more cases are needed, and whether adding physics to the loss of a neural network helps.</p>
+                    </div>
+                    <details class="abstract">
+                        <summary>Read the full abstract</summary>
+                        <p>The rising heat flux of modern electronic devices calls for compact, liquid-cooled heat sinks whose geometry is chosen to balance thermal performance against pumping power. Exploring such a design space with computational fluid dynamics (CFD) alone is expensive, because every new geometry requires a separate high-fidelity simulation. This thesis develops a combined CFD and machine-learning (ML) surrogate-modelling framework for water-cooled circular pin-fin heat sinks on a 35 mm &times; 35 mm copper base. The design space is defined by the pin diameter <em>d</em> and the pin spacing <em>s</em>, each varied from 0.40 mm to 1.05 mm in steps of 0.05 mm, which gives 196 geometries with square pin arrays of 17 &times; 17 to 44 &times; 44 pins. Steady, incompressible, turbulent conjugate heat-transfer simulations were performed in ANSYS Fluent 2024 R1 with the RNG <em>k</em>&ndash;<em>&epsilon;</em> model, an inlet temperature of 300 K, a mass-flow inlet of 0.05 kg/s (50 cm&sup3;/s) and a total heat input of 160 W (a heat flux of 100,000 W/m&sup2; on a 40 mm &times; 40 mm area); all geometries were optimised at this single flow rate. A mesh-independence study of 80 runs (10 representative geometries at eight mesh levels each) was used to fit an element-count correlation, which showed that the required mesh size is governed mainly by the pin diameter. At the time of writing, 64 runs covering 63 of the 196 cases had been simulated. Within the simulated cases, increasing the pin spacing lowered the pressure drop and pumping power but raised the thermal resistance, confirming the thermal&ndash;hydraulic trade-off that motivates a surrogate-based optimisation. Automated data checking removed four runs and merged one replicate, leaving 59 design points. Six surrogate models (Ridge, Lasso, kernel ridge regression, support vector regression, random forest and XGBoost) were trained to predict the pressure drop and the surface temperature rise from <em>d</em> and <em>s</em>; each was tuned by cross-validation and evaluated over 30 repeated stratified splits at five training-set sizes. Kernel ridge regression predicted the pressure drop with <em>R</em>&sup2; = 0.92 &plusmn; 0.04 and a mean absolute percentage error (MAPE) of 8.8 %, and XGBoost predicted the surface temperature rise with <em>R</em>&sup2; = 0.75 &plusmn; 0.17 and MAPE = 5.1 %. A learning-curve analysis showed that the pressure-drop surrogate had levelled off, whereas the best thermal surrogates would still benefit from more data. A neural network with physics-loss terms for the energy balance, thermal resistance and pumping power did not improve accuracy over the same network without physics, because two of the relations are identities already learned from the data and the third is not satisfied exactly by the CFD data. The study quantifies the accuracy obtainable from a small CFD dataset, identifies where more data are needed, and sets out a path towards geometry-aware physics-guided models and multi-objective optimisation of the heat-sink geometry.</p>
+                    </details>
+                </div>
+                <div class="reveal" style="display:grid;gap:22px">
+                    <figure class="fig">
+                        <a href="assets/img/thesis/concept.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/concept.webp" alt="Liquid-cooled circular pin-fin heat sink with inlet and outlet ports" loading="lazy" width="926" height="696"></a>
+                        <figcaption><strong>Concept.</strong> The liquid-cooled circular pin-fin heat sink studied in the thesis.</figcaption>
+                    </figure>
+                    <figure class="fig">
+                        <a href="assets/img/thesis/cad.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/cad.webp" alt="CAD model of the copper pin-fin base with a dense square pin array" loading="lazy" width="1004" height="650"></a>
+                        <figcaption><strong>CAD model</strong> of a representative copper base with its square pin array, modelled in SOLIDWORKS.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Methodology</span>
+                    <h2>From geometry to surrogate model</h2>
+                    <p>Eight stages, carried out in order. Click any figure to open it at full size.</p>
+                </div>
+                <figure class="fig fig-wide reveal">
+                    <a href="assets/img/thesis/workflow.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/workflow.webp" alt="Eight-stage workflow from geometry definition to design insights" loading="lazy" width="1600" height="438"></a>
+                    <figcaption><strong>Workflow.</strong> Geometry definition, meshing and mesh independence, CFD simulation, automated data checking, ML surrogate models, data-scaling analysis, physics-loss neural network and design insights.</figcaption>
+                </figure>
+
+                <div class="grid-2" style="align-items:start;gap:28px;margin-top:10px">
+                    <div class="steps reveal">
+                        <div class="step"><div><strong>Parametric design space</strong><p>Pin diameter and spacing each varied from 0.40 to 1.05&nbsp;mm in 0.05&nbsp;mm steps: 196 geometries with square arrays from 17&nbsp;&times;&nbsp;17 to 44&nbsp;&times;&nbsp;44 pins.</p></div></div>
+                        <div class="step"><div><strong>Conjugate CFD in ANSYS Fluent 2024 R1</strong><p>Steady, incompressible, turbulent flow with the RNG <em>k</em>&ndash;<em>&epsilon;</em> model. Water at 300&nbsp;K, 0.05&nbsp;kg/s inlet, 160&nbsp;W heat input (100&nbsp;kW/m&sup2; on a 40&nbsp;&times;&nbsp;40&nbsp;mm area).</p></div></div>
+                        <div class="step"><div><strong>Mesh independence</strong><p>10 representative geometries at eight mesh levels (80 runs). Tetrahedral meshes converted to polyhedra in Fluent, and an element-count correlation fitted for the rest of the design space.</p></div></div>
+                        <div class="step"><div><strong>Automated data checking</strong><p>Structure, identities, operating point, energy balance, local trends and replicates. Four suspect runs removed and one replicate merged, leaving 59 design points.</p></div></div>
+                        <div class="step"><div><strong>Surrogate models</strong><p>Ridge, Lasso, kernel ridge regression, SVR, random forest and XGBoost, tuned by cross-validation and evaluated over 30 repeated stratified splits at five training-set sizes.</p></div></div>
+                        <div class="step"><div><strong>Data scaling and physics-loss network</strong><p>Learning curves to see how accuracy grows with more CFD cases, and a neural network with energy-balance, thermal-resistance and pumping-power loss terms tested against a data-only network.</p></div></div>
+                    </div>
+                    <div style="display:grid;gap:22px">
+                        <div class="fig-grid reveal">
+                            <figure class="fig">
+                                <a href="assets/img/thesis/domain.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/domain.webp" alt="Computational domain with inlet and outlet ports in ANSYS" loading="lazy" width="728" height="651"></a>
+                                <figcaption><strong>Domain</strong> with inlet and outlet ports.</figcaption>
+                            </figure>
+                            <figure class="fig">
+                                <a href="assets/img/thesis/mesh.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/mesh.webp" alt="Polyhedral mesh of a representative geometry" loading="lazy" width="670" height="643"></a>
+                                <figcaption><strong>Polyhedral mesh</strong> of a representative geometry.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="card reveal" style="padding:22px">
+                            <span class="label-sm">Element-count correlation</span>
+                            <span class="formula">N<sub>e</sub> = 1.7324&times;10<sup>6</sup> &times; d<sup>&minus;1.676</sup> &times; s<sup>0.039</sup></span>
+                            <p style="margin-top:10px;font-size:.93rem">The required mesh size is governed mainly by the pin diameter; the spacing exponent is close to zero. With <em>R</em>&sup2; = 0.637, it is used as a starting point for mesh sizing, not a replacement for a mesh check.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="align-items:start;gap:28px;margin-top:28px">
+                    <figure class="fig reveal">
+                        <a href="assets/img/thesis/design-space.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/design-space.webp" alt="Grid of 196 geometries showing simulated, excluded and not yet simulated cases" loading="lazy" width="1600" height="1474"></a>
+                        <figcaption><strong>Design space.</strong> 59 simulated geometries used in the analysis, 4 excluded by the data checks and 133 not yet simulated at submission.</figcaption>
+                    </figure>
+                    <div class="reveal">
+                        <span class="label-sm">Simulation setup</span>
+                        <div class="spec-list">
+                            <div class="spec"><div class="k">Base</div><div class="v">35 &times; 35 mm copper</div></div>
+                            <div class="spec"><div class="k">Coolant</div><div class="v">Water, 300 K inlet</div></div>
+                            <div class="spec"><div class="k">Flow rate</div><div class="v">0.05 kg/s (50 cm&sup3;/s)</div></div>
+                            <div class="spec"><div class="k">Heat input</div><div class="v">160 W (100 kW/m&sup2;)</div></div>
+                            <div class="spec"><div class="k">Turbulence model</div><div class="v">RNG k&ndash;&epsilon;</div></div>
+                            <div class="spec"><div class="k">Solver</div><div class="v">ANSYS Fluent 2024 R1</div></div>
+                            <div class="spec"><div class="k">Outputs</div><div class="v">&Delta;P, &Delta;T, R<sub>th</sub>, pumping power</div></div>
+                            <div class="spec"><div class="k">Compute</div><div class="v">64 GB workstation, 10 processes</div></div>
+                        </div>
+                        <span class="label-sm" style="margin-top:22px">Tools</span>
+                        <div class="tags">
+                            <span class="tag">SOLIDWORKS 2023</span><span class="tag">ANSYS Meshing</span><span class="tag">ANSYS Fluent 2024 R1</span><span class="tag">CFD-Post</span><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">NumPy</span><span class="tag">pandas</span><span class="tag">SciPy</span><span class="tag">Google Colab</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="results">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Results</span>
+                    <h2>A clear thermal&ndash;hydraulic trade-off</h2>
+                    <p>Pin spacing is the dominant geometric influence. For <em>d</em> = 0.95&nbsp;mm, widening the spacing from 0.40 to 1.05&nbsp;mm cut the pressure drop by about 79% (34,362 to 7,323&nbsp;Pa) and the pumping power by a factor of about 4.7, while the thermal resistance rose by about 55% (0.01596 to 0.02474&nbsp;K/W).</p>
+                </div>
+                <div class="fig-grid reveal">
+                    <figure class="fig">
+                        <a href="assets/img/thesis/pressure-drop.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/pressure-drop.webp" alt="Pressure drop falls as pin spacing increases for four pin diameters" loading="lazy" width="1600" height="1111"></a>
+                        <figcaption><strong>Pressure drop</strong> against pin spacing for the most completely sampled diameters.</figcaption>
+                    </figure>
+                    <figure class="fig">
+                        <a href="assets/img/thesis/thermal-resistance.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/thermal-resistance.webp" alt="Thermal resistance rises as pin spacing increases for four pin diameters" loading="lazy" width="1600" height="1111"></a>
+                        <figcaption><strong>Thermal resistance</strong> against pin spacing for the same diameters.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="grid-2" style="align-items:center;gap:32px;margin-top:28px">
+                    <figure class="fig reveal">
+                        <a href="assets/img/thesis/pareto.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/pareto.webp" alt="Pareto front of thermal resistance against pumping power" loading="lazy" width="1500" height="1000"></a>
+                        <figcaption><strong>Pareto front</strong> of thermal resistance against pumping power for the 59 CFD design points, with the non-dominated designs labelled (<em>d</em>, <em>s</em>) in mm.</figcaption>
+                    </figure>
+                    <div class="reveal">
+                        <h3 style="font-family:var(--font-head);font-size:1.35rem;margin-bottom:10px">Cleaning the data mattered</h3>
+                        <p class="prose" style="margin-bottom:14px">Three runs violated the energy balance and one had a pressure drop 4.6 times its neighbours'. Without removing them, the test <em>R</em>&sup2; of every model was lower: by 0.19 to 0.38 for pressure drop and by far more for temperature rise.</p>
+                        <h3 style="font-family:var(--font-head);font-size:1.35rem;margin-bottom:10px">Where more data helps</h3>
+                        <p class="prose">The pressure-drop surrogate's learning curve has levelled off at about <em>R</em>&sup2; = 0.91. The thermal surrogates have not, so the next CFD cases should target temperature rise and the under-sampled region <em>d</em> &lt; 0.90&nbsp;mm.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Surrogate accuracy</span>
+                    <h2>How well the models predict CFD</h2>
+                    <p>Mean &plusmn; SD over 30 repeated stratified splits, against targets of <em>R</em>&sup2; &ge; 0.9 and MAPE &le; 10%.</p>
+                </div>
+                <div class="table-wrap reveal" style="margin-bottom:28px">
+                    <table class="data-table">
+                        <thead><tr><th>Output</th><th>Recommended model</th><th>Test R&sup2;</th><th>MAPE</th><th>Targets met</th></tr></thead>
+                        <tbody>
+                            <tr><td>Pressure drop, &Delta;P</td><td class="best">Kernel ridge regression</td><td>0.92 &plusmn; 0.04</td><td>8.8%</td><td><span class="badge green">Both</span></td></tr>
+                            <tr><td>Surface temperature rise, &Delta;T</td><td class="best">XGBoost</td><td>0.75 &plusmn; 0.17</td><td>5.1%</td><td><span class="badge gold">MAPE only</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="fig-grid reveal">
+                    <figure class="fig">
+                        <a href="assets/img/thesis/predicted-vs-cfd-dp.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/predicted-vs-cfd-dp.webp" alt="Predicted against CFD pressure drop for six surrogate models" loading="lazy" width="1307" height="862"></a>
+                        <figcaption><strong>Predicted vs. CFD pressure drop</strong> for the six models on one representative 44/15 train/test split.</figcaption>
+                    </figure>
+                    <figure class="fig">
+                        <a href="assets/img/thesis/nn-comparison.webp" target="_blank" rel="noopener"><img src="assets/img/thesis/nn-comparison.webp" alt="Test R squared of neural networks with and without physics loss compared with classical models" loading="lazy" width="1600" height="640"></a>
+                        <figcaption><strong>Neural networks vs. classical models.</strong> The data-only network was the most accurate pressure-drop model (<em>R</em>&sup2; = 0.936); adding physics-loss terms did not improve accuracy for either output.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container grid-2" style="align-items:start;gap:40px">
+                <div class="reveal">
+                    <div class="section-head" style="margin-bottom:18px">
+                        <span class="eyebrow">Main findings</span>
+                        <h2>What the thesis shows</h2>
+                    </div>
+                    <div class="findings">
+                        <div class="finding"><i class="fas fa-ruler-combined"></i><div>Mesh size depends mainly on pin diameter; the spacing has almost no effect.</div></div>
+                        <div class="finding"><i class="fas fa-arrows-left-right"></i><div>Pin spacing drives the trade-off: closer pins cool better but need much more pumping power.</div></div>
+                        <div class="finding"><i class="fas fa-filter"></i><div>Automated data checking is essential: a few faulty runs can badly distort small-data surrogates.</div></div>
+                        <div class="finding"><i class="fas fa-bullseye"></i><div>Kernel ridge regression meets both accuracy targets for pressure drop; XGBoost is best for temperature rise.</div></div>
+                        <div class="finding"><i class="fas fa-atom"></i><div>Physics-loss terms that only relate outputs to each other do not help; geometry-aware physics is the next step.</div></div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="section-head" style="margin-bottom:18px">
+                        <span class="eyebrow">Next steps</span>
+                        <h2>Future work</h2>
+                    </div>
+                    <ul class="points">
+                        <li>Complete the 196-case dataset, prioritising <em>d</em> &lt; 0.90&nbsp;mm and re-simulating the removed runs.</li>
+                        <li>Repeat the design space at four more flow rates (0.02 to 0.06&nbsp;kg/s) and add flow rate as a model input.</li>
+                        <li>Test geometry-aware physics, such as pin-fin pressure-drop or Nusselt correlations and monotonicity constraints.</li>
+                        <li>Predict full temperature and velocity fields with a physics-embedded graph neural network (PEGNN) or a Fourier neural operator.</li>
+                        <li>Run multi-objective optimisation (NSGA-II) on the validated surrogate and verify the selected designs with CFD.</li>
+                        <li>Manufacture and test selected geometries for experimental validation.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="cta reveal">
+                    <div>
+                        <h2>Interested in this work?</h2>
+                        <p>I'm happy to discuss the CFD setup, the surrogate-modelling protocol or collaboration on the next stage.</p>
+                    </div>
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="contact.html"><i class="fas fa-paper-plane"></i> Contact me</a>
+                        <a class="btn btn-ghost" href="publications.html"><i class="fas fa-flask"></i> More research</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>&copy; <span id="year">2026</span> Chinmoy Ray Shaishab &middot; Mechanical Engineering, BUET</div>
+            <div class="footer-links">
+                <a href="mailto:chinmoyndc@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+                <a href="https://github.com/CRSTheL0seR?tab=repositories" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                <a href="assets/docs/Chinmoy_Ray_Shaishab_CV.pdf" download><i class="fas fa-file-arrow-down"></i> CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js?v=8"></script>
+</body>
+</html>
